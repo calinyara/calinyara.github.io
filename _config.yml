@@ -29,4 +29,6 @@ highlighter: rouge
 markdown: kramdown
 plugins: ['jekyll-paginate', 'jekyll-feed', 'jekyll-sitemap']
 
-exclude: ['README.md', 'LICENSE', "*.bak"]
+encoding: utf-8
+
+exclude: ['README.md', 'LICENSE', "*.bak", 'vercel.json']
