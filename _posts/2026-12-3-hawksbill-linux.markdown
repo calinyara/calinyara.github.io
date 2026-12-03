@@ -23,6 +23,7 @@ description:
 7. [开发者工具链与终端模拟器实现](#7-开发者工具链与终端模拟器实现)
 8. [当前进展与已知局限](#8-当前进展与已知局限)
 9. [源码结构总览](#9-源码结构总览)
+10. [下载与安装](#10-下载与安装)
 
 ---
 
@@ -317,6 +318,32 @@ hawksbill/
                 ├── screens/{HomeScreen.kt, FilesScreen.kt, PackagesScreen.kt, EnvironmentScreen.kt, SettingsScreen.kt}
                 └── terminal/{TerminalScreen.kt, TerminalCanvasView.kt}
 ```
+
+---
+
+## 10. 下载与安装
+
+### 10.1 APK 下载与校验信息
+
+可直接下载预构建的 Debug APK（对应源码提交 `96fd359`）进行安装与测试：
+
+- **下载链接**：[hawksbill-linux-arm64-debug.apk](/assets/res/hawksbill-linux-arm64-debug.apk)
+- **目标 ABI 与系统要求**：`arm64-v8a`（Android 8.0+ / API 26+）
+- **构建类型**：Debug APK（`dev.hawksbill.linuxenv`）
+- **文件大小**：`19,903,836` 字节（约 `18.98 MiB` / `19.90 MB`）
+- **SHA-256**：`080f97f90db84820a310c62ba330cacf3769aaa57c5730ebc2e490d3819ae03d`
+
+下载后可通过以下命令校验文件完整性：
+
+```sh
+sha256sum hawksbill-linux-arm64-debug.apk
+```
+
+### 10.2 安装与使用提示
+
+1. **安装应用**：在 Android 设备上直接安装 APK，或通过 ADB 执行 `adb install -r hawksbill-linux-arm64-debug.apk`。
+2. **首次初始化**：首次启动需联网初始化 Debian Bookworm ARM64 rootfs（支持选择镜像源、断点续传与 SHA-256 校验）。
+3. **OpenSSH 与安全建议**：应用默认配置 OpenSSH 服务并监听端口 **`2222`**（默认账号密码 **`root` / `root`**），建议仅在可信局域网中使用，并在首次登录后及时通过 `passwd` 修改密码或改用公钥认证。
 
 ---
 
